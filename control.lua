@@ -119,7 +119,7 @@ local function build_sprite_buttons(player_global, updater)
 end
 
 local buttons_per_column = 7 -- the maximum number of sprite-buttons per column in the gui
-local max_columns = 10 -- the maximum number of columns to use for the gui
+local max_columns = 10       -- the maximum number of columns to use for the gui
 
 local function build_interface(player_global)
     if player_global.elements.main_frame then
@@ -236,7 +236,7 @@ end
 ---Adds to the filter item list for a transport belt
 function FilterHelper.add_items_belt(entity, items, upstream, downstream)
     --TODO user config for this
-    upstream = upstream or 10 -- number of belts upstream (inputs) of this belt to check for filter items
+    upstream = upstream or 10     -- number of belts upstream (inputs) of this belt to check for filter items
     downstream = downstream or 10 -- number of belts downstream (outputs) of this belt to check for filter items
 
     local effective_type = fh_util.get_effective_type(entity)
@@ -455,7 +455,7 @@ function FilterHelper.add_items_loader(entity, items)
 
     FilterHelper.add_items_transport_belt_connectable(entity, items)
 
-     if entity.type ~= "entity-ghost" and entity.loader_container and entity.loader_container.valid then
+    if entity.type ~= "entity-ghost" and entity.loader_container and entity.loader_container.valid then
         if entity.loader_type == "input" then
             FilterHelper.add_items_drop_target_entity(entity.loader_container, items)
         elseif entity.loader_type == "output" then
@@ -471,10 +471,11 @@ function FilterHelper.add_items_circuit(entity, items)
     if entity.get_control_behavior() then
         local control = entity.get_control_behavior()
         if control and (
-            control.type == defines.control_behavior.type.generic_on_off
+                control.type == defines.control_behavior.type.generic_on_off
                 or control.type == defines.control_behavior.type.inserter
-        ) then
-            local signals = entity.get_signals(defines.wire_connector_id.circuit_red, defines.wire_connector_id.circuit_green)
+            ) then
+            local signals = entity.get_signals(defines.wire_connector_id.circuit_red,
+                defines.wire_connector_id.circuit_green)
             if signals then
                 for _, signal in pairs(signals) do
                     local signal_id = signal.signal
@@ -561,7 +562,6 @@ function FilterHelper.add_items_pump(entity, items)
         end
     end
 end
-
 
 ---@param entity LuaEntity
 ---@param items table<string, ItemWithQuality>
@@ -692,7 +692,7 @@ script.on_event(defines.events.on_gui_click, function(event)
 end)
 
 script.on_event(defines.events.on_tick, function(event)
-    for _, player in pairs(game.players) do
+    for _, player in pairs(game.connected_players) do
         local player_global = get_player_global(player.index)
         if player_global then
             update_ui(player_global, event.tick % 60 == 0)
